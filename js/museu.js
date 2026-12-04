@@ -84,9 +84,9 @@ function galeriaCard(foto, index, { grade = false } = {}) {
     </figure>`;
 }
 
-// A tira do início mostra uma mistura: agrupa as fotos pela legenda (na
-// ordem em que aparecem no data.js) e vai pegando uma de cada grupo,
-// revezando, até encher GALERIA_STRIP_MAX. Assim várias fotos do mesmo
+// A tira do início mostra uma mistura: agrupa as fotos pela legenda,
+// sorteia a ordem dos grupos e pega a primeira foto de cada um (a primeira
+// do grupo no data.js é a "capa" dele), até encher GALERIA_STRIP_MAX. Assim várias fotos do mesmo
 // momento (ex.: 11 da quadra em 2002) não tomam a tira inteira.
 // A grade do "Ver mais fotos" continua na ordem organizada do data.js.
 // Devolve os índices originais (o zoom navega a lista completa).
@@ -97,7 +97,9 @@ function galeriaMisturada(fotos) {
     if (!grupos.has(chave)) grupos.set(chave, []);
     grupos.get(chave).push(i);
   });
-  const filas = Array.from(grupos.values());
+  // sorteia a ordem dos grupos a cada visita: a tira sai misturada de
+  // verdade, sem os momentos que estão juntos no data.js ficarem grudados
+  const filas = embaralhar(Array.from(grupos.values()));
   const escolhidos = [];
   for (let rodada = 0; escolhidos.length < GALERIA_STRIP_MAX; rodada++) {
     let pegou = false;
@@ -110,20 +112,17 @@ function galeriaMisturada(fotos) {
     }
     if (!pegou) break;
   }
-  return espalhar(escolhidos);
+  return escolhidos;
 }
 
-// Embaralha de forma fixa (sempre a mesma ordem) espalhando o que estava
-// vizinho no data.js: pula de "passo" em "passo" (~metade da lista). Assim
-// as fotos novas, que costumam entrar juntas no começo (quadra, jornal...),
-// ficam intercaladas com as antigas em vez de grudadas no início da tira.
-function espalhar(lista) {
-  const n = lista.length;
-  if (n < 4) return lista;
-  const mdc = (a, b) => (b ? mdc(b, a % b) : a);
-  let passo = Math.floor(n / 2);
-  while (passo > 1 && mdc(passo, n) !== 1) passo--;
-  return lista.map((_, j) => lista[(j * passo) % n]);
+// Fisher–Yates: devolve uma cópia em ordem aleatória
+function embaralhar(lista) {
+  const a = lista.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }
 
 let galeriaAberta = false;
