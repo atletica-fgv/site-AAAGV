@@ -57,21 +57,60 @@ function renderMuseu() {
 }
 
 /* ---------- 2) GALERIA (gestões passadas) ---------- */
+// src terminando em .mp4/.webm/.mov = vídeo (card com ícone de play)
+function isVideo(src) { return /\.(mp4|webm|mov)(\?|#|$)/i.test(src || ''); }
+
 function galeriaCard(foto, index, { grade = false } = {}) {
   const legenda = foto.legenda || '';
   const formato = (foto.formato || 'paisagem').toLowerCase();
   const cls = ['galeria-foto', `fmt-${formato}`];
   if (legenda) cls.push('com-legenda');
   if (grade) cls.push('na-grade');
+  const video = isVideo(foto.src);
+  if (video) cls.push('is-video');
+  // #t=0.1 faz o navegador mostrar o primeiro quadro como capa
+  const midia = video
+    ? `<video src="${escapeHtml(foto.src)}#t=0.1" muted playsinline preload="metadata" draggable="false"></video>
+        <span class="galeria-play" aria-hidden="true"></span>`
+    : `<img src="${escapeHtml(foto.src || '')}" alt="${escapeHtml(legenda)}" data-fallback-text="" draggable="false">`;
   return `
     <figure class="${cls.join(' ')}" tabindex="0" role="button"${grade ? '' : ' data-reveal'}
             data-index="${index}"
-            aria-label="Ampliar${legenda ? ': ' + escapeHtml(legenda) : ' foto'}">
+            aria-label="${video ? 'Assistir vídeo' : 'Ampliar'}${legenda ? ': ' + escapeHtml(legenda) : (video ? '' : ' foto')}">
       <div class="frame">
-        <img src="${escapeHtml(foto.src || '')}" alt="${escapeHtml(legenda)}" data-fallback-text="" draggable="false">
+        ${midia}
       </div>
       ${legenda ? `<figcaption class="legenda">${escapeHtml(legenda)}</figcaption>` : ''}
     </figure>`;
+}
+
+// A tira do início mostra uma mistura: agrupa as fotos pela legenda (na
+// ordem em que aparecem no data.js) e vai pegando uma de cada grupo,
+// revezando, até encher GALERIA_STRIP_MAX. Assim várias fotos do mesmo
+// momento (ex.: 11 da quadra em 2002) não tomam a tira inteira.
+// A grade do "Ver mais fotos" continua na ordem organizada do data.js.
+// Devolve os índices originais (o zoom navega a lista completa).
+function galeriaMisturada(fotos) {
+  const grupos = new Map();
+  fotos.forEach((f, i) => {
+    const chave = f.legenda || `__sem-legenda-${i}`;
+    if (!grupos.has(chave)) grupos.set(chave, []);
+    grupos.get(chave).push(i);
+  });
+  const filas = Array.from(grupos.values());
+  const escolhidos = [];
+  for (let rodada = 0; escolhidos.length < GALERIA_STRIP_MAX; rodada++) {
+    let pegou = false;
+    for (const fila of filas) {
+      if (rodada < fila.length) {
+        escolhidos.push(fila[rodada]);
+        pegou = true;
+        if (escolhidos.length >= GALERIA_STRIP_MAX) break;
+      }
+    }
+    if (!pegou) break;
+  }
+  return escolhidos;
 }
 
 let galeriaAberta = false;
@@ -82,7 +121,7 @@ function renderGaleria() {
   const fotos = SITE_DATA.galeria || [];
 
   strip.innerHTML = fotos.length
-    ? fotos.slice(0, GALERIA_STRIP_MAX).map((f, i) => galeriaCard(f, i)).join('')
+    ? galeriaMisturada(fotos).map(i => galeriaCard(fotos[i], i)).join('')
     : `<p class="museu-vazio">As fotos das gestões passadas estão sendo reunidas.</p>`;
   initImageFallback(strip);
 
@@ -169,7 +208,9 @@ function lbRender() {
 
   const frame = overlay.querySelector('.foto-modal-frame');
   const placeholder = '<div class="foto-modal-ph" aria-hidden="true"></div>';
-  if (item.src) {
+  if (item.src && isVideo(item.src)) {
+    frame.innerHTML = `<video src="${escapeHtml(item.src)}" controls autoplay playsinline></video>`;
+  } else if (item.src) {
     frame.innerHTML = `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.legenda)}">`;
     const img = frame.querySelector('img');
     // se a foto ainda não existe (placeholder), cai no ícone em vez de imagem quebrada
@@ -247,6 +288,11 @@ function initMuseuLightbox() {
     e.preventDefault();
     openLightboxFromCard(card);
   });
+
+  // ao fechar o zoom, pausa o vídeo (o frame só é recriado ao trocar de item)
+  new MutationObserver(() => {
+    if (!overlay.classList.contains('open')) overlay.querySelectorAll('video').forEach(v => v.pause());
+  }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
 
   overlay.querySelector('.lb-prev').addEventListener('click', () => lbStep(-1));
   overlay.querySelector('.lb-next').addEventListener('click', () => lbStep(1));

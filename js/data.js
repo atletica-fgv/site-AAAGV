@@ -31,7 +31,7 @@ const SITE_DATA = {
   // MUSEU (museu.html) — NÃO é uma linha do tempo (isso já existe no
   // "Sobre"). Aqui a atlética escolhe o que quer lembrar. Duas partes:
   //
-  //   1) museu   — MOMENTOS: os três momentos marcantes em destaque,
+  //   1) museu   — MOMENTOS: os momentos marcantes em destaque,
   //                cada um com um texto sobre o momento e 3 fotos.
   //   2) galeria — fotos soltas das gestões passadas (mais abaixo).
   //
@@ -72,6 +72,17 @@ const SITE_DATA = {
         { src: 'images/museu/galeria/Economiadas 17-2.jpeg', legenda: 'Economíadas 2017' },
         { src: 'images/museu/galeria/Economiadas 17-3.jpeg', legenda: 'Economíadas 2017' }
       ]
+    },
+    {
+      // TEXTO PROVISÓRIO — revisar com a presidência
+      momento: 'Nossa casa',
+      titulo: 'A quadra',
+      texto: 'Em 1988, a quadra era a céu aberto: piso de cimento, muro descascado e trave pintada de amarelo. Mesmo assim, era ali que os gvnianos se encontravam para jogar, treinar e defender a camisa da GV.\n\nEm 2002, veio a reforma que mudou tudo: a quadra ganhou cobertura, arquibancada e piso novo, e passou a ter estrutura de ginásio. Em 2026, ela foi reformada mais uma vez e, agora, veste as nossas cores: preto e amarelo de ponta a ponta. Três épocas, a mesma casa.',
+      fotos: [
+        { src: 'images/museu/galeria/quadra-1988.jpeg', legenda: 'Quadra em 1988' },
+        { src: 'images/museu/galeria/quadra-2002.jpeg', legenda: 'Quadra em 2002' },
+        { src: 'images/museu/galeria/quadra-2026.jpeg', legenda: 'Quadra em 2026' }
+      ]
     }
   ],
 
@@ -83,7 +94,32 @@ const SITE_DATA = {
   //   src     : caminho da foto em images/museu/galeria/  (vazio = placeholder)
   //   formato : 'retrato' | 'paisagem' | 'quadrado'  (largura do card na tira)
   //   legenda : identificação do momento (OPCIONAL). Sem legenda = só a foto.
+  //   Vídeo também entra: é só apontar o src para um .mp4 (abre com play no zoom).
   galeria: [
+    { src: 'images/museu/galeria/reforma-quadra-26.jpeg', formato: 'retrato', legenda: 'Reforma da quadra em 2026' },
+    { src: 'images/museu/galeria/reforma-quadra-26.mp4', formato: 'retrato', legenda: 'Reforma da quadra em 2026' },
+    { src: 'images/museu/galeria/reforma-quadra-26-2.jpeg', formato: 'retrato', legenda: 'Reforma da quadra em 2026' },
+    { src: 'images/museu/galeria/reforma-quadra-26-3.jpeg', formato: 'retrato', legenda: 'Reforma da quadra em 2026' },
+    { src: 'images/museu/galeria/quadra-88-2.jpeg', formato: 'paisagem', legenda: 'Quadra em 1988' },
+    { src: 'images/museu/galeria/quadra-88.jpeg', formato: 'retrato', legenda: 'Quadra em 1988' },
+    { src: 'images/museu/galeria/quadra-88-3.jpeg', formato: 'paisagem', legenda: 'Quadra em 1988' },
+    { src: 'images/museu/galeria/quadra-88-4.jpeg', formato: 'paisagem', legenda: 'Quadra em 1988' },
+    { src: 'images/museu/galeria/quadra-88-5.jpeg', formato: 'paisagem', legenda: 'Quadra em 1988' },
+    { src: 'images/museu/galeria/quadra-02.jpeg', formato: 'retrato', legenda: 'Quadra em 2002' },
+    { src: 'images/museu/galeria/quadra-02-2.jpeg', formato: 'paisagem', legenda: 'Quadra em 2002' },
+    { src: 'images/museu/galeria/quadra-02-3.jpeg', formato: 'paisagem', legenda: 'Quadra em 2002' },
+    { src: 'images/museu/galeria/quadra-02-4.jpeg', formato: 'paisagem', legenda: 'Quadra em 2002' },
+    { src: 'images/museu/galeria/quadra-02-5.jpeg', formato: 'paisagem', legenda: 'Quadra em 2002' },
+    { src: 'images/museu/galeria/quadra-02-6.jpeg', formato: 'paisagem', legenda: 'Quadra em 2002' },
+    { src: 'images/museu/galeria/quadra-02-7.jpeg', formato: 'paisagem', legenda: 'Quadra em 2002' },
+    { src: 'images/museu/galeria/quadra-02-8.jpeg', formato: 'paisagem', legenda: 'Quadra em 2002' },
+    { src: 'images/museu/galeria/quadra-02-9.jpeg', formato: 'retrato', legenda: 'Quadra em 2002' },
+    { src: 'images/museu/galeria/quadra-02-10.jpeg', formato: 'paisagem', legenda: 'Quadra em 2002' },
+    { src: 'images/museu/galeria/quadra-02-11.jpeg', formato: 'paisagem', legenda: 'Quadra em 2002' },
+    { src: 'images/museu/galeria/jornal-atletica-1.jpeg', formato: 'retrato', legenda: '1ª edição do jornal da atlética' },
+    { src: 'images/museu/galeria/jornal-atletica-2.jpeg', formato: 'retrato', legenda: '2ª edição do jornal da atlética' },
+    { src: 'images/museu/galeria/arte-antiga-jacare.jpeg', formato: 'retrato' },
+    { src: 'images/museu/galeria/arte-antiga-fgv.jpeg', formato: 'paisagem' },
     { src: 'images/museu/galeria/integras-aaagv-22.jpg', formato: 'paisagem', legenda: 'Integras AAAGV 22' },
     { src: 'images/museu/galeria/festa-do-titulo-25.jpg', formato: 'paisagem', legenda: 'Festa do Título 25' },
     { src: 'images/museu/galeria/g13.jpg', formato: 'paisagem', legenda: 'G13' },
