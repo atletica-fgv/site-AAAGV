@@ -110,7 +110,20 @@ function galeriaMisturada(fotos) {
     }
     if (!pegou) break;
   }
-  return escolhidos;
+  return espalhar(escolhidos);
+}
+
+// Embaralha de forma fixa (sempre a mesma ordem) espalhando o que estava
+// vizinho no data.js: pula de "passo" em "passo" (~metade da lista). Assim
+// as fotos novas, que costumam entrar juntas no começo (quadra, jornal...),
+// ficam intercaladas com as antigas em vez de grudadas no início da tira.
+function espalhar(lista) {
+  const n = lista.length;
+  if (n < 4) return lista;
+  const mdc = (a, b) => (b ? mdc(b, a % b) : a);
+  let passo = Math.floor(n / 2);
+  while (passo > 1 && mdc(passo, n) !== 1) passo--;
+  return lista.map((_, j) => lista[(j * passo) % n]);
 }
 
 let galeriaAberta = false;

@@ -77,7 +77,7 @@ const SITE_DATA = {
       // TEXTO PROVISÓRIO — revisar com a presidência
       momento: 'Nossa casa',
       titulo: 'A quadra',
-      texto: 'Em 1988, a quadra era a céu aberto: piso de cimento, muro descascado e trave pintada de amarelo. Mesmo assim, era ali que os gvnianos se encontravam para jogar, treinar e defender a camisa da GV.\n\nEm 2002, veio a reforma que mudou tudo: a quadra ganhou cobertura, arquibancada e piso novo, e passou a ter estrutura de ginásio. Em 2026, ela foi reformada mais uma vez e, agora, veste as nossas cores: preto e amarelo de ponta a ponta. Três épocas, a mesma casa.',
+      texto: 'Em 1988, a quadra era a céu aberto: piso de cimento, muro descascado e trave pintada de amarelo. Mesmo assim, era ali que os gvnianos se encontravam para jogar, treinar e defender a camisa da GV.\n\nEm 2002, veio a reforma que mudou tudo: a quadra ganhou cobertura e piso novo, e passou a ter estrutura de ginásio. Em 2026, ela foi reformada mais uma vez e, agora, veste as nossas cores: preto e amarelo de ponta a ponta. Três épocas, a mesma casa.',
       fotos: [
         { src: 'images/museu/galeria/quadra-1988.jpeg', legenda: 'Quadra em 1988' },
         { src: 'images/museu/galeria/quadra-2002.jpeg', legenda: 'Quadra em 2002' },
@@ -764,7 +764,7 @@ const SITE_DATA = {
       categoria: 'Parcerias',
       titulo: 'Réveillon Araxás',
       data: '2026-09-14',
-      imagem: 'images/FOTOS NOTÍCIAS/araxas noticia.png.webp',
+      imagem: 'images/FOTOS NOTÍCIAS/Araxas noticia.jpg',
       resumo: 'AAAGV firma parceria com o Réveillon Araxás e garante 5% de desconto para alunos da FGV na compra de ingressos.',
       corpo: [
         'A Atlética da Fundação Getulio Vargas firmou parceria com o Réveillon Araxás, festa que acontece do dia 27 de dezembro ao dia 2 de janeiro, no Litoral Norte. O Réveillon Araxás foi nosso patrocinador oficial nesse ano. Como parte desse apoio, a marca esteve presente nos abadás e sacochilas produzidos para as Economíadas.',
