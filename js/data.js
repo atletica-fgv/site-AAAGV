@@ -869,13 +869,28 @@ const SITE_DATA = {
       categoria: 'Social',
       titulo: 'Páscoa Solidária',
       data: '2026-09-14',
-      imagem: 'images/FOTOS NOTÍCIAS/Pascoa Solidaria 2.jpeg',
-      imagemPosicao: 'center 45%',
+      imagem: 'images/FOTOS NOTÍCIAS/Pascoa Solidaria.png',
+      imagemPosicao: 'center 20%',
       resumo: 'Em parceria com a Casas Taiguara, a Atlética decorou ovos de Páscoa com as crianças da casa, em uma ação que já soma anos de realização.',
       corpo: [
         'A Páscoa Solidária é um projeto em parceria com a Casas Taiguara em que a Atlética realiza a decoração de ovos de Páscoa com as crianças da casa. Há realização de uma rifa, na qual o dinheiro arrecadado é usado para comprar os ovos e as guloseimas usadas. Essa atividade é um momento de grande expressão para a área de Social, sendo uma parceria que já conta anos de realização e transformação de um momento festivo em um momento de lembrança e diversão para os envolvidos.'
       ],
       autor: 'Aisha Francisco'
+    },
+    {
+      id: 10,
+      categoria: 'Social',
+      titulo: 'Dia das Crianças em parceria com o Juntos Pelo Capão',
+      data: '2026-12-04',
+      imagem: 'images/FOTOS NOTÍCIAS/Juntos pelo Capao.jpeg',
+      imagemPosicao: 'center 45%',
+      resumo: 'A GV realizou uma tarde de atividades, integração e diversão para crianças de 4 a 13 anos, em parceria com a organização Juntos Pelo Capão.',
+      corpo: [
+        'Em outubro de 2026, a GV realizou uma ação social em parceria com a organização Juntos Pelo Capão, promovendo uma tarde de atividades, integração e diversão para crianças de 4 a 13 anos, em celebração ao mês das crianças. A programação contou com estações de atividades físicas e recreativas, incentivando o movimento, a interação, o trabalho em equipe e a experimentação de novas brincadeiras.',
+        'Mais do que as atividades, o que tornou a tarde especial foram os encontros e as histórias compartilhadas. Ouvimos relatos de crianças que contaram como a experiência havia impactado positivamente seu dia e até mesmo sua semana, mostrando a importância de proporcionar momentos de diversão, convivência e leveza.',
+        'A iniciativa reforçou o valor de cultivar a mentalidade de fazer o bem e reconhecer que pequenas atitudes, quando realizadas coletivamente, podem gerar impactos significativos. Foi uma tarde de muitas trocas e aprendizados, que fortaleceu o compromisso da AAAGV com a responsabilidade social dentro e fora da faculdade.'
+      ],
+      autor: 'Ana Clara Oliveira e Mateus Cinelli'
     }
   ],
 
