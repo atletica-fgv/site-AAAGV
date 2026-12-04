@@ -744,16 +744,13 @@ const SITE_DATA = {
   // "id" tem que ser o MESMO id da linha na planilha (coluna ID) — é por ele que
   // a foto ("imagem") daqui é associada à notícia certa quando a coluna IMAGEM
   // da planilha vier vazia (ver js/sheets.js).
-  // Capas das notícias: todas em images/FOTOS NOTÍCIAS/capas/noticia-<ID>.jpg,
-  // já recortadas em 16:10 (1600x1000) para ficarem padronizadas. Notícia
-  // nova: recortar a foto nesse formato e salvar com o ID dela.
   noticias: [
     {
       id: 3,
       categoria: 'Eventos',
       titulo: 'GVJADA: Hoje tem…',
       data: '2026-09-14',
-      imagem: 'images/FOTOS NOTÍCIAS/capas/noticia-3.jpg',
+      imagem: 'images/FOTOS NOTÍCIAS/N-ID3.jpg',
       resumo: 'A festa GVJADA reuniu mais de 4000 universitários em sua edição "Hoje tem…", com Japa NK, Keynan e Kel, pagode e DJ\'s residentes.',
       corpo: [
         'A famosa festa GVJADA, da AAAGV e DAGV, ocorreu dia 15 de agosto, em sua edição: "Hoje tem…". O evento contou com artistas como Japa NK, Keynan e Kel, grupo de pagode e DJ\'s residentes.',
@@ -767,7 +764,7 @@ const SITE_DATA = {
       categoria: 'Parcerias',
       titulo: 'Réveillon Araxás',
       data: '2026-09-14',
-      imagem: 'images/FOTOS NOTÍCIAS/capas/noticia-4.jpg',
+      imagem: 'images/FOTOS NOTÍCIAS/Araxas noticia.jpg',
       resumo: 'AAAGV firma parceria com o Réveillon Araxás e garante 5% de desconto para alunos da FGV na compra de ingressos.',
       corpo: [
         'A Atlética da Fundação Getulio Vargas firmou parceria com o Réveillon Araxás, festa que acontece do dia 27 de dezembro ao dia 2 de janeiro, no Litoral Norte. O Réveillon Araxás foi nosso patrocinador oficial nesse ano. Como parte desse apoio, a marca esteve presente nos abadás e sacochilas produzidos para as Economíadas.',
@@ -782,7 +779,8 @@ const SITE_DATA = {
       categoria: 'Esportes',
       titulo: 'FutFamous campeão da SuperLiga Universitária!',
       data: '2026-09-18',
-      imagem: 'images/FOTOS NOTÍCIAS/capas/noticia-2.jpg',
+      imagem: 'images/FOTOS NOTÍCIAS/Superliga ff.jpg',
+      imagemPosicao: 'center 82%',
       resumo: 'O nosso time de Futsal Feminino conquistou mais um título em cima da ECA USP na SuperLiga Universitária, organizada pela Gruppo em parceria com a Drinkiss.',
       corpo: [
         'O nosso time de Futsal Feminino acaba de conquistar mais um título em cima da ECA USP no campeonato da SuperLiga Universitária, organizada pela Gruppo em parceria com a Drinkiss! A atlética, torcida e bateria marcaram presença, dando ainda mais emoção nesta final.',
@@ -795,7 +793,7 @@ const SITE_DATA = {
       categoria: 'Esportes',
       titulo: 'É CAMPEÃO! FGV vira sobre o Insper e conquista o título do NDU no Handebol Masculino',
       data: '2026-09-18',
-      imagem: 'images/FOTOS NOTÍCIAS/capas/noticia-5.jpg',
+      imagem: 'images/FOTOS NOTÍCIAS/hm ndu 26.1 capa.jpg',
       resumo: 'O Handebol Masculino da FGV venceu o Insper por 28 a 25, buscando uma virada no segundo tempo, e conquistou o título da Série A do NDU.',
       corpo: [
         'O Handebol Masculino da FGV escreveu mais um capítulo inesquecível de sua história. Em uma final marcada por intensidade, rivalidade e uma virada emocionante, a GV derrotou o Insper por 28 a 25 e conquistou o título da Série A do NDU.',
@@ -811,7 +809,7 @@ const SITE_DATA = {
       categoria: 'Esportes',
       titulo: 'O IMPOSSÍVEL CAIU! FGV vira sobre a UNIP e escreve uma noite histórica no Vôlei Feminino',
       data: '2026-09-18',
-      imagem: 'images/FOTOS NOTÍCIAS/capas/noticia-1.jpg',
+      imagem: 'images/FOTOS NOTÍCIAS/vf ndu 26.1.jpg',
       resumo: 'O Vôlei Feminino da FGV buscou uma virada histórica diante da UNIP e venceu por 3 sets a 2, revertendo a desvantagem de 2 sets a 1.',
       corpo: [
         'Existem vitórias, existem viradas, e existem jogos que ficam para sempre. O Vôlei Feminino da FGV protagonizou uma dessas noites. Diante da UNIP, equipe que para muitos parecia simplesmente imbatível, as gvianas fizeram o que poucos acreditavam ser possível: buscaram uma virada espetacular e venceram por 3 sets a 2, e nada veio fácil.',
@@ -828,7 +826,7 @@ const SITE_DATA = {
       categoria: 'Parcerias',
       titulo: 'Alpes Saúde Esportiva',
       data: '2026-09-14',
-      imagem: 'images/FOTOS NOTÍCIAS/capas/noticia-6.jpg',
+      imagem: 'images/FOTOS NOTÍCIAS/Alpes noticia.png',
       resumo: 'A AAAGV mantém parceria com a Alpes Saúde Esportiva, clínica de medicina esportiva, ortopedia, fisioterapia e nutrição, com desconto para alunos da FGV.',
       corpo: [
         'A Atlética Fundação Getulio Vargas mantém parceria com a Alpes Saúde Esportiva, clínica especializada em medicina esportiva, ortopedia, fisioterapia e nutrição. Todos os alunos da FGV têm acesso a desconto em sessões de fisioterapia, bastando apenas mostrar a carteirinha.',
@@ -842,7 +840,7 @@ const SITE_DATA = {
       categoria: 'Eventos',
       titulo: 'GVJADA: Não se compara',
       data: '2026-09-14',
-      imagem: 'images/FOTOS NOTÍCIAS/capas/noticia-7.jpg',
+      imagem: 'images/FOTOS NOTÍCIAS/Gvjada Não Se Compara.jpg',
       resumo: 'A festa "GVJADA: Não se compara" foi a mais esperada do primeiro semestre de 2026, com line up de GP da ZL e GBR e open completo.',
       corpo: [
         'A "GVJADA: Não se compara" ocorreu dia 14 de março, e foi a festa mais esperada do primeiro semestre de 2026. A line up contou com grandes nomes como GP da ZL e GBR. E um open de qualidade como Xeque Mate, Beats, Vodka e Cerveja.',
@@ -856,7 +854,7 @@ const SITE_DATA = {
       categoria: 'Social',
       titulo: 'Puppy Yoga',
       data: '2026-09-14',
-      imagem: 'images/FOTOS NOTÍCIAS/capas/noticia-8.jpg',
+      imagem: 'images/FOTOS NOTÍCIAS/puppy yoga.jpg',
       resumo: 'O Puppy Yoga reuniu uma aula de yoga e interação com cachorros disponíveis para adoção, em parceria com a Conex FGV e a Empatatia.',
       corpo: [
         'O Puppy Yoga foi realizado no dia 28 de março. A ação social, promovida pela AAAGV e pela Conex FGV, reuniu uma aula de yoga e a interação com cachorros. Em parceria com a Empatatia, os cães que participaram da atividade eram todos animais disponíveis para adoção.',
@@ -870,7 +868,8 @@ const SITE_DATA = {
       categoria: 'Social',
       titulo: 'Páscoa Solidária',
       data: '2026-09-14',
-      imagem: 'images/FOTOS NOTÍCIAS/capas/noticia-9.jpg',
+      imagem: 'images/FOTOS NOTÍCIAS/Pascoa Solidaria.png',
+      imagemPosicao: 'center 20%',
       resumo: 'Em parceria com a Casas Taiguara, a Atlética decorou ovos de Páscoa com as crianças da casa, em uma ação que já soma anos de realização.',
       corpo: [
         'A Páscoa Solidária é um projeto em parceria com a Casas Taiguara em que a Atlética realiza a decoração de ovos de Páscoa com as crianças da casa. Há realização de uma rifa, na qual o dinheiro arrecadado é usado para comprar os ovos e as guloseimas usadas. Essa atividade é um momento de grande expressão para a área de Social, sendo uma parceria que já conta anos de realização e transformação de um momento festivo em um momento de lembrança e diversão para os envolvidos.'
@@ -882,7 +881,7 @@ const SITE_DATA = {
       categoria: 'Social',
       titulo: 'Dia das Crianças em parceria com o Juntos Pelo Capão',
       data: '2026-12-04',
-      imagem: 'images/FOTOS NOTÍCIAS/capas/noticia-10.jpg',
+      imagem: 'images/FOTOS NOTÍCIAS/Juntos pelo Capao capa.jpg',
       resumo: 'A GV realizou uma tarde de atividades, integração e diversão para crianças de 4 a 13 anos, em parceria com a organização Juntos Pelo Capão.',
       corpo: [
         'Em outubro de 2026, a GV realizou uma ação social em parceria com a organização Juntos Pelo Capão, promovendo uma tarde de atividades, integração e diversão para crianças de 4 a 13 anos, em celebração ao mês das crianças. A programação contou com estações de atividades físicas e recreativas, incentivando o movimento, a interação, o trabalho em equipe e a experimentação de novas brincadeiras.',
