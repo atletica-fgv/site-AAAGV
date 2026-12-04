@@ -96,9 +96,9 @@ const SITE_DATA = {
   //   legenda : identificação do momento (OPCIONAL). Sem legenda = só a foto.
   //   Vídeo também entra: é só apontar o src para um .mp4 (abre com play no zoom).
   galeria: [
+    { src: 'images/museu/galeria/reforma-quadra-26-2.jpeg', formato: 'retrato', legenda: 'Reforma da quadra em 2026' },
     { src: 'images/museu/galeria/reforma-quadra-26.jpeg', formato: 'retrato', legenda: 'Reforma da quadra em 2026' },
     { src: 'images/museu/galeria/reforma-quadra-26.mp4', formato: 'retrato', legenda: 'Reforma da quadra em 2026' },
-    { src: 'images/museu/galeria/reforma-quadra-26-2.jpeg', formato: 'retrato', legenda: 'Reforma da quadra em 2026' },
     { src: 'images/museu/galeria/reforma-quadra-26-3.jpeg', formato: 'retrato', legenda: 'Reforma da quadra em 2026' },
     { src: 'images/museu/galeria/quadra-88-2.jpeg', formato: 'paisagem', legenda: 'Quadra em 1988' },
     { src: 'images/museu/galeria/quadra-88.jpeg', formato: 'retrato', legenda: 'Quadra em 1988' },
